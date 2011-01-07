@@ -10,8 +10,10 @@ iPhone-ization
 
 Graphics (blorbed and not-blorbed)
 
-Acceleration opcodes
-
 setTimeout to drop control every N opcodes (IE only) (check pre-startup, timer, and input cases)
 
 An offstack-like optimization for tracking local variables
+
+## Already done
+
+Acceleration opcodes
