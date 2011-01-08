@@ -12,8 +12,8 @@ Graphics (blorbed and not-blorbed)
 
 setTimeout to drop control every N opcodes (IE only) (check pre-startup, timer, and input cases)
 
-An offstack-like optimization for tracking local variables
-
 ## Already done
 
-Acceleration opcodes
+Acceleration opcodes (major speed improvement)
+
+An offstack-like optimization for tracking local variables (about 3% improvement, fine)
