@@ -12,6 +12,8 @@ Graphics (blorbed and not-blorbed)
 
 setTimeout to drop control every N opcodes (IE only) (check pre-startup, timer, and input cases)
 
+Tighten up proto_map.js by using singleton objects for ArgInt(false), etc.
+
 ## Already done
 
 Acceleration opcodes (major speed improvement)
