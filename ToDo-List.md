@@ -2,7 +2,7 @@ Move iff code to gi_load, as a utility
 
 Add an interface for displaying all save files, and deleting them
 
-Add an interface for pulling out and displaying text files
+Add an interface for pulling out and displaying text files (see [[transcript hack]] in the meantime)
 
 Accept "return" keystroke for load-select box (already works in Chrome)
 
