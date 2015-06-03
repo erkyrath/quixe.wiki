@@ -94,3 +94,20 @@ Some of these API fields exist only to support the `@glk` opcode. If you are wri
 `GiLoad.find_data_chunk(num)`
 > Locate a data chunk with the given number (from a blorb file, for example). This is only called if the `debug_info_data_chunk` execution option is set.
 
+## The `@save` / `@restore` procedure
+
+When the VM encounters a `@save` opcode, it will:
+
+- Call `GiDispa.class_obj_from_id("stream", val)`, where `val` is the value passed to the `@save` opcode.
+- If this returns false/null/undef, the save fails.
+- Construct a save-state file. This is encoded as an array of bytes (0..255).
+- Call `Glk.glk_put_buffer_stream(file, arr)`, where `file` is the object returned above and `arr` is the save-state array.
+- Report that the save succeeded.
+
+The `@restore` opcode is analogous:
+
+- Call `GiDispa.class_obj_from_id("stream", val)`, where `val` is the value passed to the `@restore` opcode.
+- If this returns false/null/undef, the restore fails.
+- Repeatedly call `Glk.glk_get_buffer_stream(file, arr)`, using a fixed-size buffer, until the call returns zero.
+- Try loading the resulting save-state into the VM.
+- Report success or failure.
