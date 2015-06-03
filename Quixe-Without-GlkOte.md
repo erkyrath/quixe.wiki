@@ -73,18 +73,21 @@ Some of these API fields exist only to support the `@glk` opcode. If you are wri
 > Write a byte array to a writable stream. `file` is an object returned by your `GiDispa.class_obj_from_id()` function (see below). `arr` is an array of integers in the range 0..255. This is used by the `@save` opcode, to write a save-game file to your library's notion of permanent storage.
 
 `Glk.glk_get_buffer_stream(file, arr)`
-> Read a byte array from a readable stream. `file` is an object returned by your `GiDispa.class_obj_from_id()` function (see below). `arr` is an array of `undefined` values. The function should read bytes (integers in the range 0..255) from your library's notion of permanent storage, and store them in `arr`. Do not store more bytes than the original `arr.length` (that is, do not expand the array). Return the number of bytes so read -- this will be a number from 0 to `arr.length`. If an error occurs, return -1.
+> Read a byte array from a readable stream. `file` is an object returned by your `GiDispa.class_obj_from_id()` function (see below). `arr` is an array of `undefined` values. The function should read bytes (integers in the range 0..255) from your library's notion of permanent storage, and store them in `arr`. Do not store more bytes than the original `arr.length` (that is, do not expand the array). Return the number of bytes so read -- this will be a number from 0 to `arr.length`. If an error occurs, return -1. This is used by the `@restore` opcode.
 
 `Glk.update()`
 > Quixe calls this to signal that it is about to block and wait for input. Your library should set up DOM callbacks to accept input. When it arrives, call `Quixe.resume()`.
 
 `Glk.glk_exit()`
-> Quixe calls this to signal that the VM has exited. Your library should take note. (This will be followed by a `Glk.update()` call.)
+> Quixe calls this to signal that the VM has exited. Your library should take note and remember not to call `Quixe.resume()` again. (`Glk.glk_exit()` will be followed by a `Glk.update()` call.)
 
 ### `GiDispa`: the dispatch layer
 
 `GiDispa.get_function(val)`
 > Return a callable function for Glk function number `val`. The returned function is called with one argument, an array of Glulx VM values. If your game does not use the `@glk` opcode, skip this.
+
+`GiDispa.class_obj_from_id(class, val)`
+> Return the object used by your library for the given `class` and `val`. This is used by the `@save` and `@restore` opcodes to locate your file objects, which are then passed to `Glk.glk_put_buffer_stream` and `Glk.glk_get_buffer_stream`.
 
 ### `GiLoad`: the loading layer
 
